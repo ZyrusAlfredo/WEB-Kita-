@@ -129,15 +129,15 @@ $data = $data ?? [];
                 </div>
                 <div class="sort-group">
                     <select class="form-select rounded-pill border-secondary bg-dark text-white px-4" v-model="rentalSortOrder" style="width: 180px;">
-                        <option value="newest">📅 Terbaru</option>
-                        <option value="oldest">📅 Terlama</option>
-                        <option value="name_asc">👤 Nama (A-Z)</option>
-                        <option value="name_desc">👤 Nama (Z-A)</option>
-                        <option value="price_high">💰 Harga Tertinggi</option>
-                        <option value="price_low">💰 Harga Terendah</option>
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="name_asc">Nama (A-Z)</option>
+                        <option value="name_desc">Nama (Z-A)</option>
+                        <option value="price_high">Harga Tertinggi</option>
+                        <option value="price_low">Harga Terendah</option>
                     </select>
                 </div>
-                <button class="btn btn-primary px-3 rounded-pill" @click="openRentalModal()">
+                <button class="btn btn-primary px-3 rounded-pill text-nowrap" @click="openRentalModal()">
                     <i class="bi bi-plus-lg me-1"></i> Transaksi Baru
                 </button>
             </div>
