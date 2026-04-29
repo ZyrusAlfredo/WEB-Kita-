@@ -65,6 +65,7 @@ $data = $data ?? [];
                             <th>Detail Paket</th>
                             <th>Harga/Sesi</th>
                             <th>Status</th>
+                            <th class="text-end"></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -122,24 +123,29 @@ $data = $data ?? [];
                 <h2 class="h3 fw-bold mb-1 text-white">Transaksi Terbaru</h2>
                 <p class="text-muted small">Monitor penyewaan dan validasi bukti pembayaran.</p>
             </div>
-            <div class="d-flex gap-2">
-                <div class="search-group position-relative">
+            <div class="d-flex flex-column flex-md-row gap-2 w-100 w-md-auto">
+                <!-- Search (Penuh di mobile, fleksibel di desktop) -->
+                <div class="search-group position-relative flex-grow-1" style="min-width: 250px;">
                     <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-primary"></i>
-                    <input type="text" class="form-control ps-5 rounded-pill border-secondary bg-dark text-white" v-model="rentalSearchToken" placeholder="Cari token atau nama..." style="width: 250px;">
+                    <input type="text" class="form-control ps-5 rounded-pill border-secondary bg-dark text-white w-100" v-model="rentalSearchToken" placeholder="Cari token atau nama...">
                 </div>
-                <div class="sort-group">
-                    <select class="form-select rounded-pill border-secondary bg-dark text-white px-4" v-model="rentalSortOrder" style="width: 180px;">
-                        <option value="newest">Terbaru</option>
-                        <option value="oldest">Terlama</option>
-                        <option value="name_asc">Nama (A-Z)</option>
-                        <option value="name_desc">Nama (Z-A)</option>
-                        <option value="price_high">Harga Tertinggi</option>
-                        <option value="price_low">Harga Terendah</option>
-                    </select>
+                
+                <!-- Grup Filter & Tombol (Selalu berdampingan) -->
+                <div class="d-flex gap-2">
+                    <div class="sort-group" style="min-width: 160px;">
+                        <select class="form-select rounded-pill border-secondary bg-dark text-white px-4 w-100" v-model="rentalSortOrder">
+                            <option value="newest">Terbaru</option>
+                            <option value="oldest">Terlama</option>
+                            <option value="name_asc">Nama (A-Z) </option>
+                            <option value="name_desc">Nama (Z-A)</option>
+                            <option value="price_high">Harga Tertinggi</option>
+                            <option value="price_low">Harga Terendah</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary px-3 rounded-pill text-nowrap" @click="openRentalModal()">
+                        <i class="bi bi-plus-lg me-1"></i> Transaksi Baru
+                    </button>
                 </div>
-                <button class="btn btn-primary px-3 rounded-pill text-nowrap" @click="openRentalModal()">
-                    <i class="bi bi-plus-lg me-1"></i> Transaksi Baru
-                </button>
             </div>
         </div>
 
@@ -155,60 +161,60 @@ $data = $data ?? [];
                             <th>Total Bayar</th>
                             <th class="text-center">Bukti</th>
                             <th>Status</th>
-                            <th>Aksi</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr v-for="rental in filteredRentals" :key="rental.id" :class="{'opacity-50': rental.status === 'deleted'}">
                             <td>
                                 <div class="d-flex align-items-center gap-3">
-                                        <div class="x-small text-muted mb-0" style="font-size: 0.6rem;">TOKEN</div>
-                                        <div class="fw-bold text-primary small">{{ rental.token }}</div>
-                                    </div>
-                                    <div>
-                                        <p class="mb-0 fw-bold text-white">{{ rental.customer_name }}</p>
-                                        <small class="text-white small"><i class="bi bi-whatsapp me-1"></i>{{ rental.customer_phone }}</small>
-                                    </div>
+                                    <div class="x-small text-warning mb-0" style="font-size: 0.6rem;">TOKEN</div>
+                                    <div class="fw-bold text-warning small">{{ rental.token }}</div>
                                 </div>
-                            </td>
-                            <td><span class="small fw-medium text-white">{{ rental.jetski_name }}</span></td>
-                            <td><span class="small fw-bold text-white">{{ formatDate(rental.rental_date) }}</span></td>
-                            <td class="text-center"><span class="fw-bold text-white fs-5">{{ rental.sesi }}</span></td>
-                            <td><span class="fw-bold text-primary">{{ formatCurrency(rental.total_price) }}</span></td>
-                            <td class="text-center">
-                                <div v-if="rental.payment_proof" class="position-relative d-inline-block">
-                                    <img :src="BASEURL + '/img/payments/' + rental.payment_proof" 
-                                        class="rounded shadow-sm cursor-pointer hover-scale" 
-                                        style="width: 50px; height: 50px; object-fit: cover; border: 1px solid var(--border);"
-                                        @click="viewPaymentProof(rental.payment_proof)">
+                                <div>
+                                    <p class="mb-0 fw-bold text-white">{{ rental.customer_name }}</p>
+                                    <small class="text-white small"><i class="bi bi-whatsapp me-1"></i>{{ rental.customer_phone }}</small>
                                 </div>
-                                <div v-else class="text-muted x-small">
-                                    <i class="bi bi-slash-circle me-1"></i> Kosong
-                                </div>
-                            </td>
-                            <td>
-                                <div v-if="rental.status === 'active'" class="d-flex align-items-center gap-2 text-primary small fw-bold">
-                                    <span class="status-dot pulse-blue"></span> Aktif
-                                </div>
-                                <div v-else-if="rental.status === 'completed'" class="d-flex align-items-center gap-2 text-success small fw-bold">
-                                    <i class="bi bi-check-circle-fill"></i> Selesai
-                                </div>
-                                <div v-else-if="rental.status === 'cancelled'" class="d-flex align-items-center gap-2 text-danger small fw-bold">
-                                    <i class="bi bi-x-circle-fill"></i> Dibatalkan
-                                </div>
-                                <div v-else class="d-flex align-items-center gap-2 text-muted small fw-bold">
-                                    <i class="bi bi-trash-fill"></i> Dihapus
-                                </div>
-                            </td>
-                            <td>
-                                <div class="d-flex gap-2">
-                                    <button v-if="rental.payment_proof" class="btn btn-dark btn-sm border-info text-info" @click="viewPaymentProof(rental.payment_proof)"><i class="bi bi-image"></i></button>
-                                    <button class="btn btn-dark btn-sm border-secondary hover-orange" @click="editRental(rental)"><i class="bi bi-pencil-square"></i></button>
-                                    <button class="btn btn-dark btn-sm border-danger text-danger" @click="deleteRental(rental.id)"><i class="bi bi-trash"></i></button>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
+            </div>
+            </td>
+            <td><span class="small fw-medium text-white">{{ rental.jetski_name }}</span></td>
+            <td><span class="small fw-bold text-white">{{ formatDate(rental.rental_date) }}</span></td>
+            <td class="text-center"><span class="fw-bold text-warning fs-5">{{ rental.sesi }}</span></td>
+            <td><span class="fw-bold text-success">{{ formatCurrency(rental.total_price) }}</span></td>
+            <td class="text-center">
+                <div v-if="rental.payment_proof" class="position-relative d-inline-block">
+                    <img :src="BASEURL + '/img/payments/' + rental.payment_proof"
+                        class="rounded shadow-sm cursor-pointer hover-scale"
+                        style="width: 50px; height: 50px; object-fit: cover; border: 1px solid var(--border);"
+                        @click="viewPaymentProof(rental.payment_proof)">
+                </div>
+                <div v-else class="text-white-50 x-small">
+                    <i class="bi bi-slash-circle me-1"></i> Kosong
+                </div>
+            </td>
+            <td>
+                <div v-if="rental.status === 'active'" class="d-flex align-items-center gap-2 text-primary small fw-bold">
+                    <span class="status-dot pulse-blue"></span> Aktif
+                </div>
+                <div v-else-if="rental.status === 'completed'" class="d-flex align-items-center gap-2 text-success small fw-bold">
+                    <i class="bi bi-check-circle-fill"></i> Selesai
+                </div>
+                <div v-else-if="rental.status === 'cancelled'" class="d-flex align-items-center gap-2 text-danger small fw-bold">
+                    <i class="bi bi-x-circle-fill"></i> Dibatalkan
+                </div>
+                <div v-else class="d-flex align-items-center gap-2 text-muted small fw-bold">
+                    <i class="bi bi-trash-fill"></i> Dihapus
+                </div>
+            </td>
+            <td>
+                <div class="d-flex gap-2">
+                    <button v-if="rental.payment_proof" class="btn btn-dark btn-sm border-info text-info" @click="viewPaymentProof(rental.payment_proof)"><i class="bi bi-image"></i></button>
+                    <button class="btn btn-dark btn-sm border-secondary hover-orange" @click="editRental(rental)"><i class="bi bi-pencil-square"></i></button>
+                    <button class="btn btn-dark btn-sm border-danger text-danger" @click="deleteRental(rental.id)"><i class="bi bi-trash"></i></button>
+                </div>
+            </td>
+            </tr>
+            </tbody>
                 </table>
             </div>
         </div>
@@ -233,10 +239,10 @@ $data = $data ?? [];
                 </div>
             </div>
             <div class="col-lg-4">
-                <div class="card bg-primary text-white h-100 border-0 shadow-lg" style="background: var(--primary-gradient) !important;">
+                <div class="card bg-primary text-white h-100 border-0 shadow-lg" style="background: linear-gradient(135deg, #d35400 0%, #a04000 100%) !important;">
                     <div class="card-body p-4 d-flex flex-column justify-content-center text-center">
-                        <h6 class="text-uppercase opacity-75 small fw-bold mb-1">Total Income</h6>
-                        <h2 class="fw-bold mb-3 text-warning">{{ formatCurrency(totalIncome) }}</h2>
+                        <h6 class="text-uppercase small fw-bold mb-1 text-white">Total Income</h6>
+                        <h2 class="fw-bold mb-3 text-white">Rp {{ formatCurrency(totalIncome).replace('Rp', '').trim() }}</h2>
                         <div class="badge bg-black bg-opacity-25 rounded-pill py-2 px-3 small">{{ reportMonthName }} {{ reportYear }}</div>
                     </div>
                 </div>
