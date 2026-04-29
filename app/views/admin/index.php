@@ -46,12 +46,12 @@ $data = $data ?? [];
 
     <!-- Jet Ski Tab -->
     <div id="jetski-tab" class="tab-content <?= ($data['active_tab'] == 'jetski') ? 'active' : ''; ?>">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
             <div>
                 <h2 class="h3 fw-bold mb-1 text-white">Manajemen Paket</h2>
                 <p class="text-white small">Kelola harga, rute, dan ketersediaan armada jetski.</p>
             </div>
-            <button class="btn btn-primary px-4 py-2 rounded-pill shadow-sm fw-bold" @click="openJetSkiModal()">
+            <button class="btn btn-primary px-4 py-2 rounded-pill shadow-sm fw-bold text-nowrap" @click="openJetSkiModal()">
                 <i class="bi bi-plus-lg me-2"></i> Tambah Paket
             </button>
         </div>
@@ -93,7 +93,7 @@ $data = $data ?? [];
                                     </span>
                                 </div>
                             </td>
-                            <td><span class="h6 mb-0 fw-bold text-success">{{ formatCurrency(jetSki.price_per_hour) }}</span></td>
+                            <td><span class="h6 mb-0 fw-bold text-success text-nowrap">{{ formatCurrency(jetSki.price_per_hour) }}</span></td>
                             <td>
                                 <div v-if="jetSki.is_available == 1" class="d-flex align-items-center gap-2 text-success small fw-bold">
                                     <span class="pulse-dot bg-success"></span> Tersedia
@@ -103,8 +103,10 @@ $data = $data ?? [];
                                 </div>
                             </td>
                             <td class="text-end">
-                                <button class="btn btn-dark btn-sm border-secondary me-2 hover-orange" @click="editJetSki(jetSki)"><i class="bi bi-pencil-square"></i></button>
-                                <button class="btn btn-dark btn-sm border-danger text-danger" @click="deleteJetSki(jetSki.id)"><i class="bi bi-trash"></i></button>
+                                <div class="d-flex justify-content-end gap-2">
+                                    <button class="btn btn-dark btn-sm border-secondary hover-orange" @click="editJetSki(jetSki)" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                                    <button class="btn btn-dark btn-sm border-danger text-danger" @click="deleteJetSki(jetSki.id)" title="Hapus"><i class="bi bi-trash"></i></button>
+                                </div>
                             </td>
                         </tr>
                     </tbody>
@@ -145,7 +147,7 @@ $data = $data ?? [];
             <div class="table-responsive">
                 <table class="table align-middle">
                     <thead>
-                        <tr>
+                        <tr class="text-nowrap">
                             <th>Customer</th>
                             <th>Paket Armada</th>
                             <th>Tanggal</th>
@@ -176,9 +178,9 @@ $data = $data ?? [];
                             <td class="text-center">
                                 <div v-if="rental.payment_proof" class="position-relative d-inline-block">
                                     <img :src="BASEURL + '/img/payments/' + rental.payment_proof" 
-                                         class="rounded shadow-sm cursor-pointer hover-scale" 
-                                         style="width: 50px; height: 50px; object-fit: cover; border: 1px solid var(--border);"
-                                         @click="viewPaymentProof(rental.payment_proof)">
+                                        class="rounded shadow-sm cursor-pointer hover-scale" 
+                                        style="width: 50px; height: 50px; object-fit: cover; border: 1px solid var(--border);"
+                                        @click="viewPaymentProof(rental.payment_proof)">
                                 </div>
                                 <div v-else class="text-muted x-small">
                                     <i class="bi bi-slash-circle me-1"></i> Kosong
@@ -324,7 +326,7 @@ $data = $data ?? [];
                         <!-- Nama Paket -->
                         <div class="col-12">
                             <div class="floating-field">
-                                <label>Identitas Paket</label>
+                                <label>Nama Paket</label>
                                 <div class="field-container">
                                     <i class="bi bi-tag field-icon"></i>
                                     <input type="text" name="name" v-model="formJetSki.name" placeholder="Masukkan nama armada/paket..." minlength="3" required>
@@ -348,7 +350,7 @@ $data = $data ?? [];
 
                         <div class="col-md-6">
                             <div class="floating-field">
-                                <label>Investasi (IDR)</label>
+                                <label>HARGA (IDR)</label>
                                 <div class="field-container">
                                     <span class="text-primary fw-bold small">Rp</span>
                                     <input type="number" name="price_per_hour" v-model="formJetSki.price_per_hour" placeholder="0" min="1000" required>
@@ -370,7 +372,7 @@ $data = $data ?? [];
                         <!-- Upload Foto -->
                         <div class="col-12">
                             <div class="floating-field">
-                                <label>Visual Paket</label>
+                                <label>Tambahkan Foto</label>
                                 <div class="field-container">
                                     <i class="bi bi-image field-icon"></i>
                                     <input type="file" name="image_file" class="custom-file-upload" accept="image/*">
@@ -388,7 +390,7 @@ $data = $data ?? [];
                                 <div class="d-flex align-items-center gap-3">
                                     <div :class="formJetSki.is_available ? 'bg-success' : 'bg-secondary'" class="rounded-circle shadow-lg" style="width: 10px; height: 10px;"></div>
                                     <div>
-                                        <h6 class="text-white fw-bold mb-0 small">Publikasi Paket</h6>
+                                        <h6 class="text-white fw-bold mb-0 small">Tambahkan Paket</h6>
                                         <p class="text-muted x-small mb-0">Aktifkan untuk tampil di website</p>
                                     </div>
                                 </div>
