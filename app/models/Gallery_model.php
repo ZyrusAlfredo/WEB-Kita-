@@ -11,7 +11,7 @@ class Gallery_model {
 
     public function getAllGallery()
     {
-        $this->db->query('SELECT * FROM ' . $this->table . ' ORDER BY upload_date DESC');
+        $this->db->query('SELECT * FROM ' . $this->table . ' ORDER BY upload_date DESC, id DESC');
         return $this->db->resultSet();
     }
 

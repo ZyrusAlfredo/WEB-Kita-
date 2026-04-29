@@ -558,13 +558,15 @@ $data = $data ?? [];
                     <input type="hidden" name="id" :value="formGallery.id">
                     <input type="hidden" name="existing_image" :value="formGallery.existing_image">
 
-                    <div class="mb-4">
+                    <div class="mb-3">
                         <label class="form-label fw-bold small text-muted text-uppercase tracking-wider">Foto Galeri</label>
-                        <div class="p-3 bg-dark rounded-4 border border-secondary text-center mb-2">
+                        <div class="p-3 bg-dark rounded-4 border border-secondary text-center mb-2" style="position: relative; min-height: 60px;">
                             <input type="file" name="gallery_file" class="form-control bg-transparent border-0 text-white" accept="image/*" @change="previewImage($event, 'galleryImagePreview')">
                         </div>
-                        <div id="galleryImagePreview"></div>
+                        <div id="galleryImagePreview" class="mt-2 rounded-4 overflow-hidden" style="max-height: 180px;"></div>
                     </div>
+
+                    <input type="hidden" name="caption" :value="formGallery.caption">
                 </div>
                 <div class="modal-footer border-0 px-4 pb-4 pt-0">
                     <button type="submit" class="btn btn-primary w-100 py-3 rounded-4 shadow fw-bold">

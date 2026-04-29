@@ -188,16 +188,39 @@ const app = createApp({
         },
         async saveGallery() {
             const form = document.getElementById('galleryForm');
+            if (!form) return;
+
             const formData = new FormData(form);
+
+            // Validasi: foto wajib dipilih saat tambah baru
+            const fileInput = form.querySelector('input[name="gallery_file"]');
+            const isNewEntry = !this.formGallery.id;
+            if (isNewEntry && (!fileInput || !fileInput.files || fileInput.files.length === 0)) {
+                this.showValidationPopup('Foto galeri wajib dipilih');
+                return;
+            }
+
             const url = this.formGallery.id ? `${this.apiUrl}/api/updateGallery` : `${this.apiUrl}/api/addGallery`;
             try {
                 const res = await fetch(url, { method: 'POST', body: formData });
-                if((await res.json()).status === 'success') {
-                    this.showSuccessPopup('Galeri berhasil diperbarui');
+                const text = await res.text();
+                let result;
+                try { result = JSON.parse(text); } catch(err) {
+                    console.error('Response bukan JSON:', text);
+                    this.showValidationPopup('Terjadi kesalahan pada server');
+                    return;
+                }
+                if (result.status === 'success') {
+                    this.showSuccessPopup(this.formGallery.id ? 'Foto galeri berhasil diperbarui' : 'Foto berhasil ditambahkan ke galeri');
                     this.loadAllData();
                     this.bsModals.gallery.hide();
+                } else {
+                    this.showValidationPopup(result.message || 'Gagal menyimpan foto galeri');
                 }
-            } catch (e) { console.error(e); }
+            } catch (e) {
+                console.error(e);
+                this.showValidationPopup('Terjadi kesalahan koneksi ke server');
+            }
         },
         async deleteGalleryImage(id) {
             this.askConfirm('Hapus Galeri?', 'Foto ini akan dihapus permanen dari sistem dokumentasi.', async () => {
@@ -488,9 +511,11 @@ const app = createApp({
             if (file && preview) {
                 const reader = new FileReader();
                 reader.onload = (e) => {
-                    preview.innerHTML = `<img src="${e.target.result}" class="w-100 h-100" style="object-fit: cover; position: absolute; top:0; left:0; z-index:1;">`;
+                    preview.innerHTML = `<img src="${e.target.result}" class="w-100 rounded-4 shadow-sm" style="object-fit: cover; max-height: 180px;">`;
                 };
                 reader.readAsDataURL(file);
+            } else if (preview) {
+                preview.innerHTML = '';
             }
         }
     },

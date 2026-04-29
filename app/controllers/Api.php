@@ -232,25 +232,37 @@ class Api extends Controller {
 
     public function addGallery()
     {
+        header('Content-Type: application/json');
+
         $image_url = $this->uploadImage($_FILES['gallery_file'] ?? null, 'gallery');
-        $_POST['image_url'] = $image_url ?: 'default-gallery.jpg';
+
+        if (!$image_url) {
+            echo json_encode(['status' => 'error', 'message' => 'Foto galeri wajib dipilih dan harus berformat JPG, JPEG, atau PNG']);
+            exit;
+        }
+
+        $_POST['image_url'] = $image_url;
+        $_POST['caption']   = isset($_POST['caption']) ? trim($_POST['caption']) : '';
 
         if ($this->model('Gallery_model')->tambahDataGallery($_POST) > 0) {
-            echo json_encode(['status' => 'success']);
+            echo json_encode(['status' => 'success', 'message' => 'Foto berhasil ditambahkan ke galeri']);
         } else {
-            echo json_encode(['status' => 'error']);
+            echo json_encode(['status' => 'error', 'message' => 'Gagal menyimpan data galeri ke database']);
         }
     }
 
     public function updateGallery()
     {
+        header('Content-Type: application/json');
+
         $image_url = $this->uploadImage($_FILES['gallery_file'] ?? null, 'gallery');
         $_POST['image_url'] = $image_url ?: ($_POST['existing_image'] ?? '');
+        $_POST['caption']   = isset($_POST['caption']) ? trim($_POST['caption']) : '';
 
         if ($this->model('Gallery_model')->ubahDataGallery($_POST) > 0) {
-            echo json_encode(['status' => 'success']);
+            echo json_encode(['status' => 'success', 'message' => 'Data galeri berhasil diperbarui']);
         } else {
-            echo json_encode(['status' => 'error']);
+            echo json_encode(['status' => 'error', 'message' => 'Gagal memperbarui data galeri']);
         }
     }
 
