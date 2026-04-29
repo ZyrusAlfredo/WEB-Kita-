@@ -559,10 +559,6 @@ $data = $data ?? [];
                         </div>
                         <div id="galleryImagePreview"></div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small text-muted text-uppercase tracking-wider">Judul / Caption</label>
-                        <input type="text" name="caption" v-model="formGallery.caption" class="form-control rounded-4 py-3 bg-dark border-secondary text-white" placeholder="Contoh: Keseruan sore hari di dermaga" required>
-                    </div>
                 </div>
                 <div class="modal-footer border-0 px-4 pb-4 pt-0">
                     <button type="submit" class="btn btn-primary w-100 py-3 rounded-4 shadow fw-bold">
