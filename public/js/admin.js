@@ -110,6 +110,49 @@ const app = createApp({
             this.bsModals.confirm.show();
         },
 
+        showPopup(titleText, message, type = 'error') {
+            const title = document.getElementById('confirmTitle');
+            const body = document.getElementById('confirmMessage');
+            const btn = document.getElementById('confirmActionBtn');
+            const icon = document.getElementById('confirmIcon');
+
+            if (!title || !body || !btn || !this.bsModals.confirm) {
+                alert(message);
+                return;
+            }
+
+            title.textContent = titleText;
+            body.textContent = message;
+            btn.textContent = 'Mengerti';
+
+            if (icon) {
+                if (type === 'success') {
+                    icon.className = "mx-auto mb-3 bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center";
+                    icon.innerHTML = `<i class="bi bi-check-circle-fill fs-2 text-success"></i>`;
+                } else {
+                    icon.className = "mx-auto mb-3 bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center";
+                    icon.innerHTML = `<i class="bi bi-exclamation-triangle-fill fs-2 text-danger"></i>`;
+                }
+            }
+
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+
+            newBtn.addEventListener('click', () => {
+                this.bsModals.confirm.hide();
+            });
+
+            this.bsModals.confirm.show();
+        },
+
+        showValidationPopup(message) {
+            this.showPopup('Validasi Gagal', message, 'error');
+        },
+
+        showSuccessPopup(message) {
+            this.showPopup('Berhasil', message, 'success');
+        },
+
         // ========== AESTHETIC CONFIRMATION SYSTEM ==========
         askConfirm(title, message, onConfirm) {
             document.getElementById('confirmTitle').textContent = title;
@@ -150,7 +193,7 @@ const app = createApp({
             try {
                 const res = await fetch(url, { method: 'POST', body: formData });
                 if((await res.json()).status === 'success') {
-                    this.showValidationPopup('Galeri berhasil diperbarui');
+                    this.showSuccessPopup('Galeri berhasil diperbarui');
                     this.loadAllData();
                     this.bsModals.gallery.hide();
                 }
@@ -160,7 +203,7 @@ const app = createApp({
             this.askConfirm('Hapus Galeri?', 'Foto ini akan dihapus permanen dari sistem dokumentasi.', async () => {
                 const res = await fetch(`${this.apiUrl}/api/deleteGallery/${id}`);
                 if((await res.json()).status === 'success') {
-                    this.showValidationPopup('Foto berhasil dihapus');
+                    this.showSuccessPopup('Foto berhasil dihapus');
                     this.loadAllData();
                 }
             });
@@ -191,7 +234,7 @@ const app = createApp({
             try {
                 const res = await fetch(url, { method: 'POST', body: formData });
                 if((await res.json()).status === 'success') {
-                    this.showValidationPopup('Transaksi berhasil disimpan');
+                    this.showSuccessPopup('Transaksi berhasil disimpan');
                     this.loadAllData();
                     this.bsModals.rental.hide();
                 }
@@ -201,7 +244,7 @@ const app = createApp({
             this.askConfirm('Batalkan Sewa?', 'Data transaksi ini akan ditandai sebagai dihapus.', async () => {
                 const res = await fetch(`${this.apiUrl}/api/deleteRental/${id}`);
                 if((await res.json()).status === 'success') {
-                    this.showValidationPopup('Transaksi berhasil dihapus');
+                    this.showSuccessPopup('Transaksi berhasil dihapus');
                     this.loadAllData();
                 }
             });
@@ -361,7 +404,7 @@ const app = createApp({
                 }
 
                 if (result.status === 'success') {
-                    this.showValidationPopup(
+                    this.showSuccessPopup(
                         this.formJetSki.id
                             ? 'Data paket berhasil diperbarui'
                             : 'Paket rental berhasil ditambahkan'
@@ -383,7 +426,7 @@ const app = createApp({
             this.askConfirm('Hapus Armada?', 'Seluruh data paket rental ini akan dihapus permanen.', async () => {
                 const res = await fetch(`${this.apiUrl}/api/deleteJetski/${id}`);
                 if((await res.json()).status === 'success') {
-                    this.showValidationPopup('Paket berhasil dihapus');
+                    this.showSuccessPopup('Paket berhasil dihapus');
                     this.loadAllData();
                 }
             });

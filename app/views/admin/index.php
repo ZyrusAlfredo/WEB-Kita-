@@ -65,7 +65,6 @@ $data = $data ?? [];
                             <th>Detail Paket</th>
                             <th>Harga/Sesi</th>
                             <th>Status</th>
-                            <th class="text-end">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -75,7 +74,6 @@ $data = $data ?? [];
                                     <img :src="BASEURL + '/img/jetski/' + jetSki.image_url" class="rounded-3 shadow-sm" style="width: 70px; height: 50px; object-fit: cover; border: 1px solid var(--border);" onerror="this.src='https://via.placeholder.com/70x50?text=No+Img'">
                                     <div>
                                         <p class="mb-0 fw-bold text-white">{{ jetSki.name }}</p>
-                                        <span class="badge bg-dark border border-secondary text-muted small" style="font-size: 0.65rem;">ID: #{{ jetSki.id }}</span>
                                     </div>
                                 </div>
                             </td>
@@ -162,7 +160,6 @@ $data = $data ?? [];
                         <tr v-for="rental in filteredRentals" :key="rental.id" :class="{'opacity-50': rental.status === 'deleted'}">
                             <td>
                                 <div class="d-flex align-items-center gap-3">
-                                    <div class="token-box text-center p-2 rounded bg-dark border border-secondary" style="min-width: 60px;">
                                         <div class="x-small text-muted mb-0" style="font-size: 0.6rem;">TOKEN</div>
                                         <div class="fw-bold text-primary small">{{ rental.token }}</div>
                                     </div>
@@ -236,7 +233,6 @@ $data = $data ?? [];
             <div class="col-lg-4">
                 <div class="card bg-primary text-white h-100 border-0 shadow-lg" style="background: var(--primary-gradient) !important;">
                     <div class="card-body p-4 d-flex flex-column justify-content-center text-center">
-                        <div class="mb-3"><div class="mx-auto bg-white bg-opacity-25 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;"><i class="bi bi-wallet2 fs-2 text-white"></i></div></div>
                         <h6 class="text-uppercase opacity-75 small fw-bold mb-1">Total Income</h6>
                         <h2 class="fw-bold mb-3 text-warning">{{ formatCurrency(totalIncome) }}</h2>
                         <div class="badge bg-black bg-opacity-25 rounded-pill py-2 px-3 small">{{ reportMonthName }} {{ reportYear }}</div>
@@ -380,7 +376,6 @@ $data = $data ?? [];
                                     <input type="file" name="image_file" class="custom-file-upload" accept="image/*">
                                 </div>
                                 <div class="mt-2 d-flex align-items-center gap-2" v-if="formJetSki.existing_image">
-                                    <span class="badge bg-white bg-opacity-5 text-muted border border-white border-opacity-10 py-2 px-3 fw-normal">
                                         <i class="bi bi-paperclip me-1"></i> {{ formJetSki.existing_image }}
                                     </span>
                                 </div>
@@ -582,7 +577,7 @@ $data = $data ?? [];
     <div class="modal-dialog modal-sm modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 30px; background: rgba(15, 15, 15, 0.95) !important;">
             <div class="modal-body p-4 text-center">
-                <div class="mx-auto mb-3 bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                <div id="confirmIcon" class="mx-auto mb-3 bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center">
                     <i class="bi bi-exclamation-triangle fs-2 text-danger"></i>
                 </div>
                 <h5 class="fw-bold text-white mb-2" id="confirmTitle">Hapus Data?</h5>
